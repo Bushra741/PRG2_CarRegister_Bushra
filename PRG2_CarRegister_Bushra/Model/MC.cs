@@ -13,7 +13,11 @@
         {
             get { return category; }
 
-            set { category = value; }
+            set {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("MC-Kategori måste ges.");
+                category = value.Trim();
+            }
         }
         public override string GetDescription()
         {

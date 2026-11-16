@@ -145,7 +145,6 @@ public abstract class Vehicle
             year = value;
         }
     }
-    //TODO Modifiera overriden på ToString() så att allt visas som önskat i UIs listBox
     public abstract string GetDescription();
     
     public override string ToString()

@@ -1,6 +1,6 @@
 ﻿namespace PRG2_CarRegister_Bushra.Model
 {
-    internal class Truck : Vehicle
+   public class Truck : Vehicle
     {
         private double loadCapacity;
 
@@ -18,7 +18,13 @@
         {
             get { return loadCapacity; }
 
-            set { loadCapacity = value; }
+            set {
+                if (value <= 0)
+                    throw new ArgumentException("Den måste vara större än 0.");
+
+                loadCapacity = value;
+            
+            }
         }
         public override string GetDescription()
         {
