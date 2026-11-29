@@ -127,8 +127,6 @@ public abstract class Vehicle
             manufacturer = value; } 
     
     }
-    //TODO Lägg till möjligheten att spara realistisk årsmodell, validera, spara och visa i objektet och visas i UI. Tips: Regex.IsMatch()
-
 
 
     public int Year

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PRG2_CarRegister_Bushra.View.TruckPage"
+             BackgroundColor="#F3F4F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="12">
+
+            <Label Text="My Trucks"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#172B4D"/>
+
+            <CollectionView ItemsSource="{Binding Trucks}"
+                            SelectionMode="None">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="White"
+                                Stroke="#E2E7EF"
+                                Padding="12">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label Text="{Binding RegistrationNumber}"
+                                       FontAttributes="Bold"
+                                       TextColor="#172B4D"/>
+
+                                <Label Text="{Binding Manufacturer}"
+                                       TextColor="DarkSlateBlue"/>
+
+                                <Label Text="{Binding Model}"
+                                       TextColor="Gray"/>
+
+                                <Label Text="{Binding Year}"
+                                       TextColor="Gray"/>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

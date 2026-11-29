@@ -1,6 +1,7 @@
-﻿
-using Microsoft.Maui.Controls;
+﻿using Microsoft.Maui.Controls;
+using PRG2_CarRegister_Bushra;
 using PRG2_CarRegister_Bushra.Model;
+using PRG2_CarRegister_Bushra.View;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -15,11 +16,14 @@ namespace PRG2_CarRegister_Bushra.ViewModel
 {
     public class MainPageViewModel : INotifyPropertyChanged
     {
-        public ObservableCollection<Vehicle> VehicleList { get; set; } = new ObservableCollection<Vehicle>();
+        private readonly VehicleStore vehicleStore;
 
+        public ObservableCollection<Vehicle> VehicleList
+            => vehicleStore.Vehicles;
         public ObservableCollection<Vehicle> Display { get; set; } = new ObservableCollection<Vehicle>();
+
         public ObservableCollection<string> VehicleTypes { get; set; } = new ObservableCollection<string> {
-            "Bil", 
+            "Bil",
             "MC",
             "Lastbil"
         };
@@ -39,8 +43,8 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                     registrationNumber = value;
                     OnPropertyChanged();
                 }
-                
-                
+
+
             }
         }
         private string manufacturer = "";
@@ -122,7 +126,7 @@ namespace PRG2_CarRegister_Bushra.ViewModel
             get => selectedCategory;
             set
             {
-                 if (selectedCategory != value)
+                if (selectedCategory != value)
                 {
                     selectedCategory = value;
                     OnPropertyChanged();
@@ -163,7 +167,7 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                 {
                     searchResults = value;
                     OnPropertyChanged();
-                    
+
                 }
 
             }
@@ -228,7 +232,7 @@ namespace PRG2_CarRegister_Bushra.ViewModel
 
             switch (SelectedCategory)
             {
-                case "Bilar":
+                case "Bil":
                     filteredList = VehicleList.OfType<Car>();
                     break;
 
@@ -277,7 +281,7 @@ namespace PRG2_CarRegister_Bushra.ViewModel
             }
         }
 
-    private void ClearFields()
+        private void ClearFields()
         {
             RegistrationNumber = "";
             Manufacturer = "";
@@ -286,15 +290,37 @@ namespace PRG2_CarRegister_Bushra.ViewModel
             SelectedYear = DateTime.Today.Year;
         }
 
-        
+
         public ICommand RegisterCommand { get; }
         public ICommand SearchCommand { get; }
 
-        public MainPageViewModel()
+        public ICommand GoToCarsCommand { get; }
+
+        public ICommand GoToMcCommand { get; }
+        public ICommand GoToTruckCommand { get; }
+
+
+        public MainPageViewModel(VehicleStore store)
 
         {
+            vehicleStore = store;
+
             RegisterCommand = new Command(RegisterVehicle);
             SearchCommand = new Command(SearchVehicle);
+
+            GoToCarsCommand = new Command(async () =>
+            {
+                await Shell.Current.GoToAsync(nameof(CarPage));
+            });
+            GoToMcCommand = new Command(async () =>
+            {
+                await Shell.Current.GoToAsync(nameof(McPage));
+            });
+
+            GoToTruckCommand = new Command(async () =>
+            {
+                await Shell.Current.GoToAsync(nameof(TruckPage));
+            });
         }
         private void RegisterVehicle()
         {
@@ -376,9 +402,13 @@ namespace PRG2_CarRegister_Bushra.ViewModel
 
         public void OnPropertyChanged(
             [CallerMemberName] string propertyName = "")
- {            PropertyChanged?.Invoke(
-                this, new PropertyChangedEventArgs(propertyName));
+        {
+            PropertyChanged?.Invoke(
+                       this, new PropertyChangedEventArgs(propertyName));
 
         }
+
     }
 }
+
+

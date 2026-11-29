@@ -1,6 +1,6 @@
 ﻿namespace PRG2_CarRegister_Bushra.Model
 {
-    internal class MC : Vehicle
+    public class MC : Vehicle
     {
         public string category = string.Empty;
         public MC(string registrationNumber, string manufacturer, string model, int year, string category)

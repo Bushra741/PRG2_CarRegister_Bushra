@@ -5,96 +5,54 @@
              BackgroundColor="#F3F4F9">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="10">
+        <VerticalStackLayout Padding="20" Spacing="15">
+
             <Border BackgroundColor="#172B4D" StrokeThickness="0" Padding="20">
-            <Border.StrokeShape>
-                <RoundRectangle CornerRadius="18"/>
-            </Border.StrokeShape>
-            <VerticalStackLayout Spacing="5">
-            <Label Text=" VEHICAL MANAGMENT" TextColor="DarkSlateBlue" FontSize="12" FontAttributes="Bold"></Label>
-            <Label Text=" My vehical List" TextColor="White" FontSize="25" FontAttributes="Bold"></Label>
-            <Label Text=" Hantera och organisera dina fordon " TextColor="White" FontSize="15" FontAttributes="Bold"></Label>
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="5">
+
+                    <Label Text="VEHICLE MANAGEMENT" TextColor="White" FontSize="12" FontAttributes="Bold"/>
+
+                    <Label Text="My Vehicle List" TextColor="White" FontSize="25" FontAttributes="Bold"/>
+
+                    <Label Text="Manage and explore vehicles" TextColor="White" FontSize="14"/>
+
                 </VerticalStackLayout>
             </Border>
-            <Image Source="car.jpg" Aspect="AspectFit" HeightRequest="150" Margin="0,0,0,20"/>
-            <Border BackgroundColor="FloralWhite" Stroke="#E2E7EF" Padding="18">
+
+            <Border BackgroundColor="White" Stroke="#E2E7EF" Padding="15">
+
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="15"/>
                 </Border.StrokeShape>
 
-                <VerticalStackLayout Spacing="12">
-                    <Label Text=" Registera nytt fordon" FontSize="20" FontAttributes="Bold" TextColor="#172B4D"/>
+                <Picker Title="Välj kategori" SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" BackgroundColor="White">
 
-                    <Entry Placeholder="Registreringsnummer" Text="{Binding RegistrationNumber}" BackgroundColor="GhostWhite"/>
+                    <Picker.Items>
+                        <x:String>Alla</x:String>
+                        <x:String>Bil</x:String>
+                        <x:String>MC</x:String>
+                        <x:String>Lastbil</x:String>
+                    </Picker.Items>
 
-                    <Label Text="Fordonstyp" FontAttributes="Bold" TextColor="#344563"/>
-
-                    <Picker Title="Välj fordonstyp" ItemsSource="{Binding VehicleTypes}"
-                            SelectedItem="{Binding SelectedVehicleType, Mode=TwoWay}" TextColor="DarkSlateBlue"
-                            BackgroundColor="GhostWhite"/>
-
-                    <Picker Title="Årsmodell"
-                            ItemsSource="{Binding Years}" SelectedItem="{Binding SelectedYear, Mode=TwoWay}"
-                            BackgroundColor="GhostWhite"/>
-                    
-                    <Entry Placeholder="Modell" Text="{Binding VehicleModel}" BackgroundColor="GhostWhite"/>
-
-                    <Entry Placeholder="Tillverkare" Text="{Binding Manufacturer}" BackgroundColor="GhostWhite"/>
-
-                    <Entry Placeholder="Antal dörrar" Text="{Binding Doors}" BackgroundColor="GhostWhite"/>
-
-                    <Button Text="Registrera" Command="{Binding RegisterCommand}"
-                            Margin="0,0,0,10" BackgroundColor="DarkSlateBlue" TextColor="White"/>
-
-                    <ActivityIndicator IsRunning="{Binding Load}" IsVisible="{Binding Load}" Color="DarkSlateBlue"/>
-                    <Label Text="{Binding Error}"
-                           TextColor="Red"
-                           FontSize="13"/>
-                </VerticalStackLayout>
+                </Picker>
             </Border>
+            <Label Text="Fordon" FontSize="20" FontAttributes="Bold" TextColor="#172B4D"/>
 
-            <Label Text="Kategori:"
-                   FontAttributes="Bold"
-                   TextColor="#172B4D"
-                   Margin="0,10,0,0"/>
-
-            <Picker Title="Välj kategori"
-                    SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
-                    BackgroundColor="White">
-
-                <Picker.Items>
-                    <x:String>Alla</x:String>
-                    <x:String>Bil</x:String>
-                                <x:String>MC</x:String>
-                                <x:String>Lastbil</x:String>
-                           
-                        </Picker.Items>
-                    </Picker>
-
-
-            <Label Text="Fordon"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   TextColor="#172B4D"
-                   Margin="0,10,0,0"/>
-
-            <CollectionView ItemsSource="{Binding Display}"
-                            HeightRequest="180"
-                            SelectionMode="None">
+            <CollectionView ItemsSource="{Binding Display}" HeightRequest="300" SelectionMode="None">
 
                 <CollectionView.ItemsLayout>
-                    <GridItemsLayout Orientation="Vertical"
-                                     Span="2"
-                                     HorizontalItemSpacing="10"
-                                     VerticalItemSpacing="10"/>
+                    <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="10" VerticalItemSpacing="10"/>
                 </CollectionView.ItemsLayout>
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
 
-                        <Border BackgroundColor="White"
-                                Stroke="#E2E7EF"
-                                Padding="12">
+                        <Border BackgroundColor="White" Stroke="#E2E7EF" Padding="12">
 
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="12"/>
@@ -102,55 +60,151 @@
 
                             <VerticalStackLayout Spacing="8">
 
-                                <Label Text="{Binding RegistrationNumber}"
-                                       FontSize="16"
-                                       FontAttributes="Bold"
-                                       TextColor="#172B4D"/>
+                                <Label Text="{Binding RegistrationNumber}" FontSize="16"  FontAttributes="Bold" TextColor="#172B4D"/>
 
-                                <Label Text="{Binding Manufacturer}"
-                                       FontSize="14"
-                                       TextColor="DarkSlateBlue"/>
+                                <Label Text="{Binding Manufacturer}" FontSize="14" TextColor="DarkSlateBlue"/>
 
-                                <Label Text="{Binding Model}"
-                                       FontSize="14"
-                                       TextColor="Gray"/>
+                                <Label Text="{Binding Model}" FontSize="14" TextColor="Gray"/>
 
-                                <Label Text="{Binding Year}"
-                                       FontSize="13"
-                                       TextColor="Gray"/>
+                                <Label Text="{Binding Year}"  FontSize="13" TextColor="Gray"/>
 
                             </VerticalStackLayout>
-
                         </Border>
 
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
-
             </CollectionView>
 
-            <Label Text="Sök fordon"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   TextColor="#172B4D"
-                   Margin="0,10,0,0"/>
+            <Border BackgroundColor="FloralWhite" Stroke="#E2E7EF" Padding="18">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Registrera nytt fordon och se det nedanför i Explore." FontSize="20" FontAttributes="Bold" TextColor="#172B4D"/>
+
+                    <Entry Placeholder="Registreringsnummer" Text="{Binding RegistrationNumber}" BackgroundColor="GhostWhite"/>
+
+                    <Label Text="Fordonstyp"  FontAttributes="Bold"  TextColor="#344563"/>
+
+                    <Picker Title="Välj fordonstyp" ItemsSource="{Binding VehicleTypes}"
+                            SelectedItem="{Binding SelectedVehicleType, Mode=TwoWay}" TextColor="DarkSlateBlue"  BackgroundColor="GhostWhite"/>
+
+                    <Picker Title="Årsmodell" ItemsSource="{Binding Years}"
+                            SelectedItem="{Binding SelectedYear, Mode=TwoWay}" BackgroundColor="GhostWhite"/>
+
+                    <Entry Placeholder="Modell"
+                           Text="{Binding VehicleModel}" BackgroundColor="GhostWhite"/>
+
+                    <Entry Placeholder="Tillverkare" Text="{Binding Manufacturer}"
+                           BackgroundColor="GhostWhite"/>
+
+                    <Entry Placeholder="Antal dörrar" Text="{Binding Doors}"
+                           Keyboard="Numeric" BackgroundColor="GhostWhite"/>
+
+                    <Button Text="Registrera"  Command="{Binding RegisterCommand}" BackgroundColor="DarkSlateBlue" TextColor="White"/>
+
+                    <ActivityIndicator IsRunning="{Binding Load}"
+                                       IsVisible="{Binding Load}"
+                                       Color="DarkSlateBlue"/>
+
+                    <Label Text="{Binding Error}"  TextColor="Red" FontSize="13"/>
+
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="Sök fordon"  FontSize="20" FontAttributes="Bold" TextColor="#172B4D" Margin="0,10,0,0"/>
 
             <HorizontalStackLayout Spacing="10">
 
-                <Entry Placeholder="Sök på registreringsnummer"
-                       Text="{Binding Search}"
-                       HorizontalOptions="FillAndExpand"
-                       BackgroundColor="White"/>
+                <Entry Placeholder="Sök på registreringsnummer" Text="{Binding Search}" HorizontalOptions="FillAndExpand" BackgroundColor="White"/>
 
-                <Button Text="Sök"
-                        Command="{Binding SearchCommand}"
-                        BackgroundColor="DarkSlateBlue"
-                        TextColor="White"/>
+                <Button Text="Sök" Command="{Binding SearchCommand}"
+                        BackgroundColor="DarkSlateBlue" TextColor="White"/>
 
             </HorizontalStackLayout>
 
             <Label Text="{Binding SearchResults}"
-                   TextColor="DarkSlateBlue"
-                   Margin="0,10,0,20"/>
+                   TextColor="DarkSlateBlue" FontSize="14"/>
+
+            <Label Text="Explore"
+                   FontSize="20" FontAttributes="Bold"
+                   TextColor="#172B4D"/>
+
+            <Border BackgroundColor="White" Stroke="#E2165F" Padding="15">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="cars.jpg" HeightRequest="150"
+                           WidthRequest="150" Aspect="AspectFit"/>
+
+                    <Label Text="Cars" TextColor="DarkSlateBlue"
+                           FontSize="15" FontAttributes="Bold"/>
+
+                    <Label Text="Explore and see our registered cars."
+                           TextColor="Gray"/>
+
+                    <Button Text="View Cars" Command="{Binding GoToCarsCommand}" 
+                            BackgroundColor="DarkSlateBlue" TextColor="White"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            
+            <Border BackgroundColor="White" Stroke="#E2E7EF" Padding="15">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="mc.jpg" HeightRequest="150"
+                           WidthRequest="150" 
+                           Aspect="AspectFit"/>
+
+                    <Label Text="Motorcycles"
+                           TextColor="DarkSlateBlue" FontSize="15"
+                           FontAttributes="Bold"/>
+
+                    <Label Text="Explore our registered motorcycles."
+                           TextColor="Gray"/>
+                    
+                    <Button Text="View Motorcycles" Command="{Binding GoToMcCommand}" 
+                            BackgroundColor="DarkSlateBlue" TextColor="White"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White" Stroke="#E2E7EF"
+                    Padding="15">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="truck.jpg" HeightRequest="150"
+                           WidthRequest="150"
+                           Aspect="AspectFit"/>
+
+                    <Label Text="Trucks" TextColor="DarkSlateBlue"
+                           FontSize="15" FontAttributes="Bold"/>
+
+                    <Label Text="Explore our registered trucks."
+                           TextColor="Gray"/>
+
+                    <Button Text="View Trucks" Command="{Binding GoToTruckCommand}"
+                    BackgroundColor="DarkSlateBlue" TextColor="White"/>
+
+                </VerticalStackLayout>
+            </Border>
 
         </VerticalStackLayout>
     </ScrollView>
