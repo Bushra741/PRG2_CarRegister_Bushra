@@ -53,7 +53,7 @@ public abstract class Vehicle
                                 throw new ArgumentException("Inkorrekt registreringsnummer: Det sjätte tecknet måste vara en siffra eller en bokstav.");
                         }
                     }
-                         registrationNumber = value.ToUpper();
+                registrationNumber = value.ToUpperInvariant();
 
             }
             

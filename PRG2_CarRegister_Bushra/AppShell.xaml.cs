@@ -9,6 +9,8 @@ namespace PRG2_CarRegister_Bushra
         {
             InitializeComponent();
 
+
+            Routing.RegisterRoute(nameof(LoginPage), typeof(LoginPage));
             Routing.RegisterRoute(nameof(CarPage), typeof(CarPage));
             Routing.RegisterRoute(nameof(McPage), typeof(McPage));
             Routing.RegisterRoute(nameof(TruckPage), typeof(TruckPage));

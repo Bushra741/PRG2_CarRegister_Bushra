@@ -24,17 +24,29 @@ namespace PRG2_CarRegister_Bushra
             builder.Services.AddSingleton<VehicleStore>();
             builder.Services.AddSingleton<IVehicleService, VehicleService>();
 
-            // ViewModels
+            builder.Services.AddSingleton<IAuthenticationService, AuthenticationService>();
+
+
             builder.Services.AddTransient<MainPageViewModel>();
             builder.Services.AddTransient<CarViewModel>();
             builder.Services.AddTransient<McViewModel>();
             builder.Services.AddTransient<TruckViewModel>();
 
-            // Pages
+
             builder.Services.AddTransient<MainPage>();
             builder.Services.AddTransient<CarPage>();
             builder.Services.AddTransient<McPage>();
             builder.Services.AddTransient<TruckPage>();
+
+
+            builder.Services.AddTransient<LoginViewModel>();
+            builder.Services.AddTransient<LoginPage>();
+
+            builder.Services.AddTransient<AddVehicleViewModel>();
+            builder.Services.AddTransient<AddVehiclePage>();
+
+
+
 
 #if DEBUG
             builder.Logging.AddDebug();

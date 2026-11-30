@@ -1,5 +1,4 @@
 ﻿using Microsoft.Maui.Controls;
-using PRG2_CarRegister_Bushra;
 using PRG2_CarRegister_Bushra.Model;
 using PRG2_CarRegister_Bushra.Services;
 using PRG2_CarRegister_Bushra.View;
@@ -10,33 +9,37 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
-
-
 namespace PRG2_CarRegister_Bushra.ViewModel
-{
-    public class MainPageViewModel : INotifyPropertyChanged
+{public class MainPageViewModel : INotifyPropertyChanged
     {
         private readonly IVehicleService vehicleService;
+        private readonly IAuthenticationService authenticationService;
 
         public ObservableCollection<Vehicle> VehicleList
-     => vehicleService.Vehicles; 
-        public ObservableCollection<Vehicle> Display { get; set; } = new ObservableCollection<Vehicle>();
+            => vehicleService.Vehicles;
 
-        public ObservableCollection<string> VehicleTypes { get; set; } = new ObservableCollection<string> {
-            "Bil",
-            "MC",
-            "Lastbil"
-        };
-        public ObservableCollection<int> Years
-        { get; set; } = new ObservableCollection<int>(
-            Enumerable.Range(1895, DateTime.Today.Year - 1895 + 1));
+        public ObservableCollection<Vehicle> Display { get; set; }
+            = new ObservableCollection<Vehicle>();
+
+        public ObservableCollection<string> VehicleTypes { get; set; }
+            = new ObservableCollection<string>
+            {
+                "Bil",
+                "MC",
+                "Lastbil"
+            };
+
+        public ObservableCollection<int> Years { get; set; }
+            = new ObservableCollection<int>(
+                Enumerable.Range(1895, DateTime.Today.Year - 1895 + 1));
 
         private string registrationNumber = "";
+
         public string RegistrationNumber
         {
-
             get => registrationNumber;
             set
             {
@@ -45,14 +48,13 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                     registrationNumber = value;
                     OnPropertyChanged();
                 }
-
-
             }
         }
+
         private string manufacturer = "";
+
         public string Manufacturer
         {
-
             get => manufacturer;
             set
             {
@@ -63,10 +65,11 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                 }
             }
         }
+
         private string vehicleModel = "";
+
         public string VehicleModel
         {
-
             get => vehicleModel;
             set
             {
@@ -77,10 +80,11 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                 }
             }
         }
+
         private string doors = "";
+
         public string Doors
         {
-
             get => doors;
             set
             {
@@ -91,10 +95,11 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                 }
             }
         }
+
         private int selectedYear = DateTime.Today.Year;
+
         public int SelectedYear
         {
-
             get => selectedYear;
             set
             {
@@ -107,9 +112,9 @@ namespace PRG2_CarRegister_Bushra.ViewModel
         }
 
         private string selectedVehicleType = "Bil";
+
         public string SelectedVehicleType
         {
-
             get => selectedVehicleType;
             set
             {
@@ -118,13 +123,13 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                     selectedVehicleType = value;
                     OnPropertyChanged();
                 }
-
             }
         }
+
         private string selectedCategory = "Alla";
+
         public string SelectedCategory
         {
-
             get => selectedCategory;
             set
             {
@@ -133,18 +138,14 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                     selectedCategory = value;
                     OnPropertyChanged();
                     FilterVehicles();
-
-
                 }
-
             }
         }
 
-
         private string search = "";
+
         public string Search
         {
-
             get => search;
             set
             {
@@ -152,16 +153,14 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                 {
                     search = value;
                     OnPropertyChanged();
-
                 }
-
             }
         }
 
         private string searchResults = "Sökresultat.";
+
         public string SearchResults
         {
-
             get => searchResults;
             set
             {
@@ -169,16 +168,14 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                 {
                     searchResults = value;
                     OnPropertyChanged();
-
                 }
-
             }
         }
 
         private string error = "";
+
         public string Error
         {
-
             get => error;
             set
             {
@@ -186,17 +183,14 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                 {
                     error = value;
                     OnPropertyChanged();
-
                 }
-
             }
         }
 
-
         private bool load;
+
         public bool Load
         {
-
             get => load;
             set
             {
@@ -204,16 +198,14 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                 {
                     load = value;
                     OnPropertyChanged();
-
                 }
-
             }
         }
 
         private bool errorAgain;
+
         public bool ErrorAgain
         {
-
             get => errorAgain;
             set
             {
@@ -221,15 +213,50 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                 {
                     errorAgain = value;
                     OnPropertyChanged();
-
                 }
-
             }
+        }
+
+        public ICommand RegisterCommand { get; }
+        public ICommand SearchCommand { get; }
+        public ICommand GoToCarsCommand { get; }
+        public ICommand GoToMcCommand { get; }
+        public ICommand GoToTruckCommand { get; }
+
+        public MainPageViewModel(
+            IVehicleService service,
+            IAuthenticationService authenticationService)
+        {
+            vehicleService = service;
+            this.authenticationService = authenticationService;
+
+            vehicleService.Vehicles.CollectionChanged += OnVehiclesChanged;
+
+            FilterVehicles();
+
+            RegisterCommand = new Command(RegisterVehicle);
+            SearchCommand = new Command(SearchVehicle);
+
+            GoToCarsCommand = new Command(async () =>
+            {
+                await NavigateToCategory(nameof(CarPage));
+            });
+
+            GoToMcCommand = new Command(async () =>
+            {
+                await NavigateToCategory(nameof(McPage));
+            });
+
+            GoToTruckCommand = new Command(async () =>
+            {
+                await NavigateToCategory(nameof(TruckPage));
+            });
         }
 
         private void FilterVehicles()
         {
             Display.Clear();
+
             IEnumerable<Vehicle> filteredList = VehicleList;
 
             switch (SelectedCategory)
@@ -260,7 +287,7 @@ namespace PRG2_CarRegister_Bushra.ViewModel
             if (string.IsNullOrWhiteSpace(search))
             {
                 SearchResults =
-                    "Ange ett registreringsnummer för att söka.";
+                    "Ange ett giltigt registreringsnummer för att söka.";
 
                 return;
             }
@@ -292,50 +319,13 @@ namespace PRG2_CarRegister_Bushra.ViewModel
             SelectedYear = DateTime.Today.Year;
         }
 
-
-        public ICommand RegisterCommand { get; }
-        public ICommand SearchCommand { get; }
-
-        public ICommand GoToCarsCommand { get; }
-
-        public ICommand GoToMcCommand { get; }
-        public ICommand GoToTruckCommand { get; }
-
-
-        public MainPageViewModel(IVehicleService service)
-        {
-            vehicleService = service;
-
-            vehicleService.Vehicles.CollectionChanged +=
-                OnVehiclesChanged;
-
-            FilterVehicles();
-
-            RegisterCommand = new Command(RegisterVehicle);
-            SearchCommand = new Command(SearchVehicle);
-
-            GoToCarsCommand = new Command(async () =>
-            {
-                await Shell.Current.GoToAsync(nameof(CarPage));
-            });
-
-            GoToMcCommand = new Command(async () =>
-            {
-                await Shell.Current.GoToAsync(nameof(McPage));
-            });
-
-            GoToTruckCommand = new Command(async () =>
-            {
-                await Shell.Current.GoToAsync(nameof(TruckPage));
-            });
-        }
- 
         private void OnVehiclesChanged(
-                object? sender,
-                NotifyCollectionChangedEventArgs e)
+            object? sender,
+            NotifyCollectionChangedEventArgs e)
         {
             FilterVehicles();
         }
+
         private void RegisterVehicle()
         {
             Load = true;
@@ -392,6 +382,7 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                         throw new ArgumentException(
                             "Välj en fordonstyp.");
                 }
+
                 vehicleService.AddVehicle(vehicle);
 
                 FilterVehicles();
@@ -411,17 +402,38 @@ namespace PRG2_CarRegister_Bushra.ViewModel
             }
         }
 
+        private async Task NavigateToCategory(string route)
+        {
+            var user = authenticationService.GetCurrentUser();
+
+            if (user == null)
+            {
+                bool login = await Shell.Current.DisplayAlertAsync(
+      "Inloggning krävs",
+      "Du måste logga in för att se denna kategori.",
+      "Logga in",
+      "Avbryt");
+
+                if (login)
+                {
+                    await Shell.Current.GoToAsync(
+                        $"{nameof(LoginPage)}?returnRoute={route}");
+                }
+
+                return;
+            }
+
+            await Shell.Current.GoToAsync(route);
+        }
+
         public event PropertyChangedEventHandler? PropertyChanged;
 
         public void OnPropertyChanged(
             [CallerMemberName] string propertyName = "")
         {
             PropertyChanged?.Invoke(
-                       this, new PropertyChangedEventArgs(propertyName));
-
+                this,
+                new PropertyChangedEventArgs(propertyName));
         }
-
     }
 }
-
-
