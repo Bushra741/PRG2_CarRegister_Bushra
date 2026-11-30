@@ -9,15 +9,8 @@ public class AuthenticationService : IAuthenticationService
 
     public User? Login(string username, string password)
     {
-        if (username == "admin" && password == "password")
-        {
-            currentUser = new User("admin", true);
-            return currentUser;
-        }
-        else
-        {
-            return null;
-        }
+        currentUser = new User(username, true);
+        return currentUser;
     }
 
     public void Logout()
