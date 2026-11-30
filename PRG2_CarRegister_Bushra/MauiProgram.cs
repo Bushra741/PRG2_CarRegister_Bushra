@@ -1,5 +1,7 @@
 ﻿
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using PRG2_CarRegister_Bushra.Services;
 using PRG2_CarRegister_Bushra.View;
 using PRG2_CarRegister_Bushra.ViewModel;
 
@@ -20,12 +22,15 @@ namespace PRG2_CarRegister_Bushra
                 });
 
             builder.Services.AddSingleton<VehicleStore>();
+            builder.Services.AddSingleton<IVehicleService, VehicleService>();
 
+            // ViewModels
             builder.Services.AddTransient<MainPageViewModel>();
             builder.Services.AddTransient<CarViewModel>();
             builder.Services.AddTransient<McViewModel>();
             builder.Services.AddTransient<TruckViewModel>();
 
+            // Pages
             builder.Services.AddTransient<MainPage>();
             builder.Services.AddTransient<CarPage>();
             builder.Services.AddTransient<McPage>();

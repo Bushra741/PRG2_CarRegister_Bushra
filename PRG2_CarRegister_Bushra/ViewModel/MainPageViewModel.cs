@@ -1,10 +1,12 @@
 ﻿using Microsoft.Maui.Controls;
 using PRG2_CarRegister_Bushra;
 using PRG2_CarRegister_Bushra.Model;
+using PRG2_CarRegister_Bushra.Services;
 using PRG2_CarRegister_Bushra.View;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -16,10 +18,10 @@ namespace PRG2_CarRegister_Bushra.ViewModel
 {
     public class MainPageViewModel : INotifyPropertyChanged
     {
-        private readonly VehicleStore vehicleStore;
+        private readonly IVehicleService vehicleService;
 
         public ObservableCollection<Vehicle> VehicleList
-            => vehicleStore.Vehicles;
+     => vehicleService.Vehicles; 
         public ObservableCollection<Vehicle> Display { get; set; } = new ObservableCollection<Vehicle>();
 
         public ObservableCollection<string> VehicleTypes { get; set; } = new ObservableCollection<string> {
@@ -300,10 +302,14 @@ namespace PRG2_CarRegister_Bushra.ViewModel
         public ICommand GoToTruckCommand { get; }
 
 
-        public MainPageViewModel(VehicleStore store)
-
+        public MainPageViewModel(IVehicleService service)
         {
-            vehicleStore = store;
+            vehicleService = service;
+
+            vehicleService.Vehicles.CollectionChanged +=
+                OnVehiclesChanged;
+
+            FilterVehicles();
 
             RegisterCommand = new Command(RegisterVehicle);
             SearchCommand = new Command(SearchVehicle);
@@ -312,6 +318,7 @@ namespace PRG2_CarRegister_Bushra.ViewModel
             {
                 await Shell.Current.GoToAsync(nameof(CarPage));
             });
+
             GoToMcCommand = new Command(async () =>
             {
                 await Shell.Current.GoToAsync(nameof(McPage));
@@ -321,6 +328,13 @@ namespace PRG2_CarRegister_Bushra.ViewModel
             {
                 await Shell.Current.GoToAsync(nameof(TruckPage));
             });
+        }
+ 
+        private void OnVehiclesChanged(
+                object? sender,
+                NotifyCollectionChangedEventArgs e)
+        {
+            FilterVehicles();
         }
         private void RegisterVehicle()
         {
@@ -378,8 +392,7 @@ namespace PRG2_CarRegister_Bushra.ViewModel
                         throw new ArgumentException(
                             "Välj en fordonstyp.");
                 }
-
-                VehicleList.Add(vehicle);
+                vehicleService.AddVehicle(vehicle);
 
                 FilterVehicles();
 

@@ -1,36 +1,43 @@
-﻿using PRG2_CarRegister_Bushra.Model;
-using System;
-using System.Collections.Generic;
+﻿
 using System.Collections.ObjectModel;
-using System.Text;
+using System.Collections.Specialized;
+using System.Linq;
+using PRG2_CarRegister_Bushra.Model;
+using PRG2_CarRegister_Bushra.Services;
 
 namespace PRG2_CarRegister_Bushra.ViewModel
 {
     public class McViewModel
     {
-        public ObservableCollection<MC> Motorcycles { get; set; }
-            = new ObservableCollection<MC>();
+        private readonly IVehicleService _vehicleService;
 
-        public McViewModel(VehicleStore store)
+        public ObservableCollection<MC> Mcs { get; } = new();
+
+        public McViewModel(IVehicleService vehicleService)
         {
-            foreach (MC mc in store.Vehicles.OfType<MC>())
-            {
-                Motorcycles.Add(mc);
-            }
+            _vehicleService = vehicleService;
 
-            store.Vehicles.CollectionChanged += (sender, e) =>
+            UpdateMc();
+
+            _vehicleService.Vehicles.CollectionChanged +=
+                OnVehiclesChanged;
+        }
+
+        private void OnVehiclesChanged(
+            object? sender,
+            NotifyCollectionChangedEventArgs e)
+        {
+            UpdateMc();
+        }
+
+        private void UpdateMc()
+        {
+            Mcs.Clear();
+
+            foreach (var mc in _vehicleService.Vehicles.OfType<MC>())
             {
-                if (e.NewItems != null)
-                {
-                    foreach (Vehicle vehicle in e.NewItems)
-                    {
-                        if (vehicle is MC mc)
-                        {
-                            Motorcycles.Add(mc);
-                        }
-                    }
-                }
-            };
+                Mcs.Add(mc);
+            }
         }
     }
 }

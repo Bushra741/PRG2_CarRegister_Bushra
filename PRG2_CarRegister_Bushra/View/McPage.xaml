@@ -10,12 +10,12 @@
     <ScrollView>
 		<VerticalStackLayout Padding="15" Spacing="12">
 
-			<Label Text="My Cars"
+			<Label Text="My Motorcyckles"
                    FontSize="20"
                    FontAttributes="Bold"
                    TextColor="#172B4D"/>
 
-			<CollectionView ItemsSource="{Binding Motorcycles}"
+			<CollectionView ItemsSource="{Binding Mcs}"
                             SelectionMode="None">
 
 				<CollectionView.ItemTemplate>

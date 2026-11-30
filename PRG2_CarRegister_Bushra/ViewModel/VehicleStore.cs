@@ -1,15 +1,11 @@
-﻿using PRG2_CarRegister_Bushra.Model;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Text;
+﻿using System.Collections.ObjectModel;
+using PRG2_CarRegister_Bushra.Model;
 
-namespace PRG2_CarRegister_Bushra.ViewModel
+namespace PRG2_CarRegister_Bushra.Services
 {
     public class VehicleStore
-    {  
-        public ObservableCollection<Vehicle> Vehicles { get; set; }
-        = new ObservableCollection<Vehicle>();
+    {
+        public ObservableCollection<Vehicle> Vehicles { get; }
+            = new ObservableCollection<Vehicle>();
     }
-
 }
